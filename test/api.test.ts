@@ -206,6 +206,18 @@ describe("site pages", () => {
     expect(j.headers.get("Content-Type")).toContain("application/json");
   });
 
+  it("serves HTML landing to search crawlers that send no Accept header", async () => {
+    const res = await route(
+      new Request("https://example.test/", {
+        headers: { "User-Agent": "Mozilla/5.0 (compatible; Google-Site-Verification/1.0)" },
+      }),
+    );
+    expect(res.headers.get("Content-Type")).toContain("text/html");
+    expect(await res.text()).toContain('name="google-site-verification"');
+    const api = await route(new Request("https://example.test/"));
+    expect(api.headers.get("Content-Type")).toContain("application/json");
+  });
+
   it("renders the minimum wage pages for all 47 prefectures", async () => {
     const idx = await (await page("/minimum-wage")).text();
     expect(idx).toContain("Japan minimum wage by prefecture");

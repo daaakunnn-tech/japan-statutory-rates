@@ -614,7 +614,11 @@ export function routeSite(url: URL, request: Request): Response | null {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (path === "/") {
     const accept = request.headers.get("Accept") ?? "";
-    return accept.includes("text/html") ? html(landingPage(origin)) : null;
+    // Search-engine crawlers and site verifiers may send no Accept header (or */*),
+    // so they would otherwise get the JSON index and miss the HTML <head>.
+    const ua = request.headers.get("User-Agent") ?? "";
+    const isCrawler = /google|bingbot|duckduckbot|yandex|baiduspider|applebot/i.test(ua);
+    return accept.includes("text/html") || isCrawler ? html(landingPage(origin)) : null;
   }
   switch (path) {
     case "/minimum-wage":
