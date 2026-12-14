@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+dist/
+.dev.vars
+
+# Internal notes (research, pricing, license discussion, ops). Never publish.
+internal/

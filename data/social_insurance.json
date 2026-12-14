@@ -1,0 +1,366 @@
+{
+ "dataset": "social_insurance",
+ "data_as_of": "2026-12-13",
+ "sources": [
+  {
+   "id": "kyoukaikenpo-r08",
+   "title_ja": "令和8年度都道府県単位保険料率",
+   "title_en": "Prefectural health insurance rates FY2026",
+   "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/",
+   "publisher_ja": "全国健康保険協会",
+   "publisher_en": "Japan Health Insurance Association (Kyokai Kenpo)",
+   "license": "Copyright of the publisher; reproduced with attribution and without alteration (see publisher's website terms)",
+   "retrieved_at": "2026-12-13",
+   "role": "primary"
+  },
+  {
+   "id": "kyoukaikenpo-r07",
+   "title_ja": "令和7年度都道府県単位保険料率",
+   "title_en": "Prefectural health insurance rates FY2025",
+   "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r07/",
+   "publisher_ja": "全国健康保険協会",
+   "publisher_en": "Japan Health Insurance Association (Kyokai Kenpo)",
+   "license": "Copyright of the publisher; reproduced with attribution and without alteration (see publisher's website terms)",
+   "retrieved_at": "2026-12-13",
+   "role": "primary"
+  },
+  {
+   "id": "kyoukaikenpo-kaigo",
+   "title_ja": "介護保険料率について",
+   "title_en": "Nursing-care insurance rate",
+   "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/002/",
+   "publisher_ja": "全国健康保険協会",
+   "publisher_en": "Japan Health Insurance Association (Kyokai Kenpo)",
+   "license": "Copyright of the publisher; reproduced with attribution and without alteration (see publisher's website terms)",
+   "retrieved_at": "2026-12-13",
+   "role": "primary"
+  },
+  {
+   "id": "kyoukaikenpo-shienkin",
+   "title_ja": "子ども・子育て支援金について",
+   "title_en": "Child and child-rearing support levy",
+   "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/003/",
+   "publisher_ja": "全国健康保険協会",
+   "publisher_en": "Japan Health Insurance Association (Kyokai Kenpo)",
+   "license": "Copyright of the publisher; reproduced with attribution and without alteration (see publisher's website terms)",
+   "retrieved_at": "2026-12-13",
+   "role": "primary"
+  },
+  {
+   "id": "kyoukaikenpo-r08-table",
+   "title_ja": "令和8年度保険料額表（東京都）",
+   "title_en": "FY2026 premium table (Tokyo)",
+   "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/premium_prefectures/r08/",
+   "publisher_ja": "全国健康保険協会",
+   "publisher_en": "Japan Health Insurance Association (Kyokai Kenpo)",
+   "license": "Copyright of the publisher; reproduced with attribution and without alteration (see publisher's website terms)",
+   "retrieved_at": "2026-12-13",
+   "role": "primary"
+  },
+  {
+   "id": "nenkin-pension-rate",
+   "title_ja": "厚生年金保険料額表",
+   "title_en": "Employees' pension insurance premium table",
+   "url": "https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/index.html",
+   "publisher_ja": "日本年金機構",
+   "publisher_en": "Japan Pension Service",
+   "license": "See publisher's website terms",
+   "retrieved_at": "2026-12-13",
+   "role": "primary"
+  },
+  {
+   "id": "nenkin-pension-grades",
+   "title_ja": "標準報酬月額の上限・下限（厚生年金保険）",
+   "title_en": "Standard monthly remuneration grades (employees' pension)",
+   "url": "https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html",
+   "publisher_ja": "日本年金機構",
+   "publisher_en": "Japan Pension Service",
+   "license": "See publisher's website terms",
+   "retrieved_at": "2026-12-13",
+   "role": "primary"
+  },
+  {
+   "id": "mhlw-koyo-r08",
+   "title_ja": "令和8年度の雇用保険料率について",
+   "title_en": "Employment insurance rates FY2026",
+   "url": "https://www.mhlw.go.jp/content/001692566.pdf",
+   "publisher_ja": "厚生労働省",
+   "publisher_en": "Ministry of Health, Labour and Welfare (MHLW)",
+   "license": "PDL-1.0",
+   "retrieved_at": "2026-12-13",
+   "role": "primary"
+  },
+  {
+   "id": "mhlw-koyo-r07",
+   "title_ja": "令和7年度の雇用保険料率について",
+   "title_en": "Employment insurance rates FY2025",
+   "url": "https://www.mhlw.go.jp/content/001401966.pdf",
+   "publisher_ja": "厚生労働省",
+   "publisher_en": "Ministry of Health, Labour and Welfare (MHLW)",
+   "license": "PDL-1.0",
+   "retrieved_at": "2026-12-13",
+   "role": "primary"
+  },
+  {
+   "id": "law-kosei-nenkin",
+   "title_ja": "厚生年金保険法（第20条・第81条第4項）",
+   "title_en": "Employees' Pension Insurance Act (Art. 20, Art. 81(4))",
+   "url": "https://laws.e-gov.go.jp/law/329AC0000000115",
+   "publisher_ja": "e-Gov法令検索（デジタル庁）",
+   "publisher_en": "e-Gov Laws and Regulations (Digital Agency)",
+   "license": "Statute / cabinet order (not subject to copyright, Copyright Act Art. 13)",
+   "retrieved_at": "2026-12-13",
+   "role": "verification"
+  },
+  {
+   "id": "law-kosei-nenkin-r2-246",
+   "title_ja": "厚生年金保険法の標準報酬月額の等級区分の改定等に関する政令（令和2年政令第246号）",
+   "title_en": "Cabinet Order revising the standard monthly remuneration grades of the Employees' Pension Insurance Act (Cabinet Order No. 246 of 2020)",
+   "url": "https://laws.e-gov.go.jp/law/502CO0000000246",
+   "publisher_ja": "e-Gov法令検索（デジタル庁）",
+   "publisher_en": "e-Gov Laws and Regulations (Digital Agency)",
+   "license": "Statute / cabinet order (not subject to copyright, Copyright Act Art. 13)",
+   "retrieved_at": "2026-12-13",
+   "role": "verification"
+  },
+  {
+   "id": "law-kenko-hoken",
+   "title_ja": "健康保険法（第40条）",
+   "title_en": "Health Insurance Act (Art. 40)",
+   "url": "https://laws.e-gov.go.jp/law/211AC0000000070",
+   "publisher_ja": "e-Gov法令検索（デジタル庁）",
+   "publisher_en": "e-Gov Laws and Regulations (Digital Agency)",
+   "license": "Statute / cabinet order (not subject to copyright, Copyright Act Art. 13)",
+   "retrieved_at": "2026-12-13",
+   "role": "verification"
+  },
+  {
+   "id": "cfa-shienkin",
+   "title_ja": "子ども・子育て支援金制度について",
+   "title_en": "Child and child-rearing support levy system",
+   "url": "https://www.cfa.go.jp/policies/kodomokosodateshienkinseido",
+   "publisher_ja": "こども家庭庁",
+   "publisher_en": "Children and Families Agency",
+   "license": "PDL-1.0",
+   "retrieved_at": "2026-12-13",
+   "role": "verification"
+  }
+ ],
+ "health_insurance": [
+  {
+   "effective_from_month": "2026-03",
+   "source_id": "kyoukaikenpo-r08",
+   "rates": {
+    "01": 10.28,
+    "02": 9.85,
+    "03": 9.51,
+    "04": 10.1,
+    "05": 10.01,
+    "06": 9.75,
+    "07": 9.5,
+    "08": 9.52,
+    "09": 9.82,
+    "10": 9.68,
+    "11": 9.67,
+    "12": 9.73,
+    "13": 9.85,
+    "14": 9.92,
+    "15": 9.21,
+    "16": 9.59,
+    "17": 9.7,
+    "18": 9.71,
+    "19": 9.55,
+    "20": 9.63,
+    "21": 9.8,
+    "22": 9.61,
+    "23": 9.93,
+    "24": 9.77,
+    "25": 9.88,
+    "26": 9.89,
+    "27": 10.13,
+    "28": 10.12,
+    "29": 9.91,
+    "30": 10.06,
+    "31": 9.86,
+    "32": 9.94,
+    "33": 10.05,
+    "34": 9.78,
+    "35": 10.15,
+    "36": 10.24,
+    "37": 10.02,
+    "38": 9.98,
+    "39": 10.05,
+    "40": 10.11,
+    "41": 10.55,
+    "42": 10.06,
+    "43": 10.08,
+    "44": 10.08,
+    "45": 9.77,
+    "46": 10.13,
+    "47": 9.44
+   }
+  },
+  {
+   "effective_from_month": "2025-03",
+   "source_id": "kyoukaikenpo-r07",
+   "rates": {
+    "01": 10.31,
+    "02": 9.85,
+    "03": 9.62,
+    "04": 10.11,
+    "05": 10.01,
+    "06": 9.75,
+    "07": 9.62,
+    "08": 9.67,
+    "09": 9.82,
+    "10": 9.77,
+    "11": 9.76,
+    "12": 9.79,
+    "13": 9.91,
+    "14": 9.92,
+    "15": 9.55,
+    "16": 9.65,
+    "17": 9.88,
+    "18": 9.94,
+    "19": 9.89,
+    "20": 9.69,
+    "21": 9.93,
+    "22": 9.8,
+    "23": 10.03,
+    "24": 9.99,
+    "25": 9.97,
+    "26": 10.03,
+    "27": 10.24,
+    "28": 10.16,
+    "29": 10.02,
+    "30": 10.19,
+    "31": 9.93,
+    "32": 9.94,
+    "33": 10.17,
+    "34": 9.97,
+    "35": 10.36,
+    "36": 10.47,
+    "37": 10.21,
+    "38": 10.18,
+    "39": 10.13,
+    "40": 10.31,
+    "41": 10.78,
+    "42": 10.41,
+    "43": 10.12,
+    "44": 10.25,
+    "45": 10.09,
+    "46": 10.31,
+    "47": 9.44
+   }
+  }
+ ],
+ "nursing_care": [
+  {
+   "effective_from_month": "2026-03",
+   "rate_percent": 1.62,
+   "source_id": "kyoukaikenpo-kaigo"
+  },
+  {
+   "effective_from_month": "2025-03",
+   "rate_percent": 1.59,
+   "source_id": "kyoukaikenpo-kaigo"
+  }
+ ],
+ "child_support_levy": [
+  {
+   "effective_from_month": "2026-04",
+   "rate_percent": 0.23,
+   "source_id": "kyoukaikenpo-shienkin",
+   "note": "Levied on standard monthly remuneration and standard bonus; split 50/50; applies regardless of age.",
+   "verified_by": [
+    "cfa-shienkin"
+   ]
+  }
+ ],
+ "pension": [
+  {
+   "effective_from_month": "2017-09",
+   "rate_percent": 18.3,
+   "source_id": "nenkin-pension-rate",
+   "note": "Fixed at 18.3% since September 2017.",
+   "verified_by": [
+    "law-kosei-nenkin"
+   ]
+  }
+ ],
+ "employment_insurance": [
+  {
+   "effective_from": "2026-04-01",
+   "source_id": "mhlw-koyo-r08",
+   "categories": [
+    {
+     "id": "general",
+     "name_ja": "一般の事業",
+     "name_en": "General business",
+     "employee_per_mille": 5,
+     "employer_per_mille": 8.5
+    },
+    {
+     "id": "agriculture_sake",
+     "name_ja": "農林水産・清酒製造の事業",
+     "name_en": "Agriculture, forestry, fisheries and sake brewing",
+     "employee_per_mille": 6,
+     "employer_per_mille": 9.5
+    },
+    {
+     "id": "construction",
+     "name_ja": "建設の事業",
+     "name_en": "Construction",
+     "employee_per_mille": 6,
+     "employer_per_mille": 10.5
+    }
+   ]
+  },
+  {
+   "effective_from": "2025-04-01",
+   "source_id": "mhlw-koyo-r07",
+   "categories": [
+    {
+     "id": "general",
+     "name_ja": "一般の事業",
+     "name_en": "General business",
+     "employee_per_mille": 5.5,
+     "employer_per_mille": 9
+    },
+    {
+     "id": "agriculture_sake",
+     "name_ja": "農林水産・清酒製造の事業",
+     "name_en": "Agriculture, forestry, fisheries and sake brewing",
+     "employee_per_mille": 6.5,
+     "employer_per_mille": 10
+    },
+    {
+     "id": "construction",
+     "name_ja": "建設の事業",
+     "name_en": "Construction",
+     "employee_per_mille": 6.5,
+     "employer_per_mille": 11
+    }
+   ]
+  }
+ ],
+ "standard_remuneration": {
+  "health": {
+   "min_jpy": 58000,
+   "max_jpy": 1390000,
+   "source_id": "kyoukaikenpo-r08-table",
+   "verified_by": [
+    "law-kenko-hoken"
+   ]
+  },
+  "pension": {
+   "min_jpy": 88000,
+   "max_jpy": 650000,
+   "source_id": "nenkin-pension-grades",
+   "verified_by": [
+    "law-kosei-nenkin",
+    "law-kosei-nenkin-r2-246"
+   ]
+  }
+ }
+}

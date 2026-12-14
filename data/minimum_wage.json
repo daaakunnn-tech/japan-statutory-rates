@@ -1,0 +1,1415 @@
+{
+ "dataset": "minimum_wage",
+ "data_as_of": "2026-12-13",
+ "sources": [
+  {
+   "id": "mhlw-minwage-r08",
+   "title_ja": "令和8年度 地域別最低賃金 全国一覧",
+   "title_en": "FY2026 regional minimum wages nationwide",
+   "url": "https://www.mhlw.go.jp/content/11200000/001753404.pdf",
+   "publisher_ja": "厚生労働省",
+   "publisher_en": "Ministry of Health, Labour and Welfare (MHLW)",
+   "license": "PDL-1.0",
+   "retrieved_at": "2026-12-13",
+   "role": "primary"
+  },
+  {
+   "id": "mhlw-minwage-past5",
+   "title_ja": "地域別最低賃金の全国一覧（過去5年分）",
+   "title_en": "Regional minimum wages nationwide (past 5 years)",
+   "url": "https://saiteichingin.mhlw.go.jp/table/page_list_past.html",
+   "publisher_ja": "厚生労働省",
+   "publisher_en": "Ministry of Health, Labour and Welfare (MHLW)",
+   "license": "PDL-1.0",
+   "retrieved_at": "2026-12-13",
+   "role": "primary"
+  }
+ ],
+ "national_weighted_average": [
+  {
+   "fiscal_year": 2026,
+   "hourly_jpy": 1177,
+   "source_id": "mhlw-minwage-r08"
+  },
+  {
+   "fiscal_year": 2025,
+   "hourly_jpy": 1121,
+   "source_id": "mhlw-minwage-past5"
+  },
+  {
+   "fiscal_year": 2024,
+   "hourly_jpy": 1055,
+   "source_id": "mhlw-minwage-past5"
+  },
+  {
+   "fiscal_year": 2023,
+   "hourly_jpy": 1004,
+   "source_id": "mhlw-minwage-past5"
+  }
+ ],
+ "prefectures": [
+  {
+   "pref_code": "01",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1131,
+     "effective_from": "2026-10-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1075,
+     "effective_from": "2025-10-04",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1010,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 960,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "02",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1090,
+     "effective_from": "2026-10-29",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1029,
+     "effective_from": "2025-11-21",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 953,
+     "effective_from": "2024-10-05",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 898,
+     "effective_from": "2023-10-07",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "03",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1090,
+     "effective_from": "2026-12-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1031,
+     "effective_from": "2025-12-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 952,
+     "effective_from": "2024-10-27",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 893,
+     "effective_from": "2023-10-04",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "04",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1098,
+     "effective_from": "2026-10-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1038,
+     "effective_from": "2025-10-04",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 973,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 923,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "05",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1090,
+     "effective_from": "2026-10-14",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1031,
+     "effective_from": "2026-03-31",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 951,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 897,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "06",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1092,
+     "effective_from": "2026-10-30",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1032,
+     "effective_from": "2025-12-23",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 955,
+     "effective_from": "2024-10-19",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 900,
+     "effective_from": "2023-10-14",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "07",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1094,
+     "effective_from": "2026-10-16",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1033,
+     "effective_from": "2026-01-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 955,
+     "effective_from": "2024-10-05",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 900,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "08",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1136,
+     "effective_from": "2026-10-18",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1074,
+     "effective_from": "2025-10-12",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1005,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 953,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "09",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1125,
+     "effective_from": "2026-10-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1068,
+     "effective_from": "2025-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1004,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 954,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "10",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1120,
+     "effective_from": "2026-10-03",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1063,
+     "effective_from": "2026-03-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 985,
+     "effective_from": "2024-10-04",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 935,
+     "effective_from": "2023-10-05",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "11",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1196,
+     "effective_from": "2026-10-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1141,
+     "effective_from": "2025-11-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1078,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 1028,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "12",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1195,
+     "effective_from": "2026-10-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1140,
+     "effective_from": "2025-10-03",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1076,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 1026,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "13",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1280,
+     "effective_from": "2026-10-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1226,
+     "effective_from": "2025-10-03",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1163,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 1113,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "14",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1279,
+     "effective_from": "2026-10-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1225,
+     "effective_from": "2025-10-04",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1162,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 1112,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "15",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1108,
+     "effective_from": "2026-10-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1050,
+     "effective_from": "2025-10-02",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 985,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 931,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "16",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1119,
+     "effective_from": "2026-10-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1062,
+     "effective_from": "2025-10-12",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 998,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 948,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "17",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1113,
+     "effective_from": "2026-10-03",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1054,
+     "effective_from": "2025-10-08",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 984,
+     "effective_from": "2024-10-05",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 933,
+     "effective_from": "2023-10-08",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "18",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1112,
+     "effective_from": "2026-10-04",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1053,
+     "effective_from": "2025-10-08",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 984,
+     "effective_from": "2024-10-05",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 931,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "19",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1113,
+     "effective_from": "2026-11-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1052,
+     "effective_from": "2025-12-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 988,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 938,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "20",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1117,
+     "effective_from": "2026-10-02",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1061,
+     "effective_from": "2025-10-03",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 998,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 948,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "21",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1121,
+     "effective_from": "2026-10-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1065,
+     "effective_from": "2025-10-18",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1001,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 950,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "22",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1154,
+     "effective_from": "2026-10-15",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1097,
+     "effective_from": "2025-11-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1034,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 984,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "23",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1195,
+     "effective_from": "2026-10-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1140,
+     "effective_from": "2025-10-18",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1077,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 1027,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "24",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1143,
+     "effective_from": "2026-10-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1087,
+     "effective_from": "2025-11-21",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1023,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 973,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "25",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1136,
+     "effective_from": "2026-10-03",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1080,
+     "effective_from": "2025-10-05",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1017,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 967,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "26",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1180,
+     "effective_from": "2026-11-16",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1122,
+     "effective_from": "2025-11-21",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1058,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 1008,
+     "effective_from": "2023-10-06",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "27",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1231,
+     "effective_from": "2026-10-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1177,
+     "effective_from": "2025-10-16",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1114,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 1064,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "28",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1172,
+     "effective_from": "2026-10-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1116,
+     "effective_from": "2025-10-04",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1052,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 1001,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "29",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1107,
+     "effective_from": "2026-10-04",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1051,
+     "effective_from": "2025-11-16",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 986,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 936,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "30",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1101,
+     "effective_from": "2026-10-03",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1045,
+     "effective_from": "2025-11-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 980,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 929,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "31",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1090,
+     "effective_from": "2026-10-03",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1030,
+     "effective_from": "2025-10-04",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 957,
+     "effective_from": "2024-10-05",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 900,
+     "effective_from": "2023-10-05",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "32",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1092,
+     "effective_from": "2026-10-10",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1033,
+     "effective_from": "2025-11-17",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 962,
+     "effective_from": "2024-10-12",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 904,
+     "effective_from": "2023-10-06",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "33",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1104,
+     "effective_from": "2026-10-02",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1047,
+     "effective_from": "2025-12-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 982,
+     "effective_from": "2024-10-02",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 932,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "34",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1141,
+     "effective_from": "2026-10-11",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1085,
+     "effective_from": "2025-11-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 1020,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 970,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "35",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1101,
+     "effective_from": "2026-10-08",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1043,
+     "effective_from": "2025-10-16",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 979,
+     "effective_from": "2024-10-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 928,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "36",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1103,
+     "effective_from": "2026-11-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1046,
+     "effective_from": "2026-01-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 980,
+     "effective_from": "2024-11-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 896,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "37",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1092,
+     "effective_from": "2026-10-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1036,
+     "effective_from": "2025-10-18",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 970,
+     "effective_from": "2024-10-02",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 918,
+     "effective_from": "2023-10-01",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "38",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1093,
+     "effective_from": "2026-11-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1033,
+     "effective_from": "2025-12-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 956,
+     "effective_from": "2024-10-13",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 897,
+     "effective_from": "2023-10-06",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "39",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1086,
+     "effective_from": "2026-10-29",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1023,
+     "effective_from": "2025-12-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 952,
+     "effective_from": "2024-10-09",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 897,
+     "effective_from": "2023-10-08",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "40",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1114,
+     "effective_from": "2026-10-04",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1057,
+     "effective_from": "2025-11-16",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 992,
+     "effective_from": "2024-10-05",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 941,
+     "effective_from": "2023-10-06",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "41",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1095,
+     "effective_from": "2026-11-15",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1030,
+     "effective_from": "2025-11-21",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 956,
+     "effective_from": "2024-10-17",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 900,
+     "effective_from": "2023-10-14",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "42",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1087,
+     "effective_from": "2026-11-02",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1031,
+     "effective_from": "2025-12-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 953,
+     "effective_from": "2024-10-12",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 898,
+     "effective_from": "2023-10-13",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "43",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1092,
+     "effective_from": "2026-12-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1034,
+     "effective_from": "2026-01-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 952,
+     "effective_from": "2024-10-05",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 898,
+     "effective_from": "2023-10-08",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "44",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1096,
+     "effective_from": "2026-11-01",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1035,
+     "effective_from": "2026-01-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 954,
+     "effective_from": "2024-10-05",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 899,
+     "effective_from": "2023-10-06",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "45",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1085,
+     "effective_from": "2026-10-24",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1023,
+     "effective_from": "2025-11-16",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 952,
+     "effective_from": "2024-10-05",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 897,
+     "effective_from": "2023-10-06",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "46",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1090,
+     "effective_from": "2026-10-25",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1026,
+     "effective_from": "2025-11-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 953,
+     "effective_from": "2024-10-05",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 897,
+     "effective_from": "2023-10-06",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  },
+  {
+   "pref_code": "47",
+   "revisions": [
+    {
+     "fiscal_year": 2026,
+     "hourly_jpy": 1086,
+     "effective_from": "2026-12-02",
+     "source_id": "mhlw-minwage-r08"
+    },
+    {
+     "fiscal_year": 2025,
+     "hourly_jpy": 1023,
+     "effective_from": "2025-12-01",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2024,
+     "hourly_jpy": 952,
+     "effective_from": "2024-10-09",
+     "source_id": "mhlw-minwage-past5"
+    },
+    {
+     "fiscal_year": 2023,
+     "hourly_jpy": 896,
+     "effective_from": "2023-10-08",
+     "source_id": "mhlw-minwage-past5"
+    }
+   ]
+  }
+ ]
+}

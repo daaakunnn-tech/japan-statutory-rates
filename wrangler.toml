@@ -1,0 +1,13 @@
+name = "japan-statutory-rates"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+SERVICE_NAME = "Japan Statutory Rates API"
+
+# Free tier: about 60 requests per minute per client IP on /v1/* and /mcp.
+# The IP is only passed to Cloudflare's rate limiter; the Worker does not store it.
+[[ratelimits]]
+name = "FREE_TIER"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }
