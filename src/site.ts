@@ -87,6 +87,7 @@ function page(o: PageOpts): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="AMlpvyk4ZlcHihahFOymm6xlAPogeMH_TxwgIdFACk0">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.description)}">
 <link rel="canonical" href="${esc(canonical)}">
