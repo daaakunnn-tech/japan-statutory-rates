@@ -14,6 +14,9 @@ import {
   getSocialInsurance,
 } from "./service";
 
+const GLAMA_URL = "https://glama.ai/mcp/connectors/io.github.daaakunnn-tech/japan-statutory-rates";
+const GITHUB_URL = "https://github.com/daaakunnn-tech/japan-statutory-rates";
+
 export const FREE_TIER_LIMIT_PER_MINUTE = 60;
 
 /* ------------------------------------------------------------------ */
@@ -107,7 +110,7 @@ ${o.body}
 <footer>
 ${attribution}
 <p>${esc(DISCLAIMER)}</p>
-<p><a href="/terms">Terms of use &amp; data licenses</a> · <a href="/docs">API &amp; MCP</a> · <a href="/llms.txt">llms.txt</a> · <a href="/openapi.json">OpenAPI</a></p>
+<p><a href="/terms">Terms of use &amp; data licenses</a> · <a href="/docs">API &amp; MCP</a> · <a href="/llms.txt">llms.txt</a> · <a href="/openapi.json">OpenAPI</a> · <a href="${GLAMA_URL}">Glama</a> · <a href="${GITHUB_URL}">GitHub</a></p>
 </footer>
 </body>
 </html>`;

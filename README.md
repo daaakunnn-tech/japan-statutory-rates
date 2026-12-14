@@ -1,5 +1,7 @@
 # Japan Statutory Rates API
 
+[![Japan Statutory Rates MCP connector](https://glama.ai/mcp/connectors/io.github.daaakunnn-tech/japan-statutory-rates/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.daaakunnn-tech/japan-statutory-rates)
+
 Official Japanese **regional minimum wages** and **social insurance contribution rates** by prefecture and date, in English, with an effective date and a link to the official Japanese source for every value.
 
 - Website: https://japan-statutory-rates.jpdata.workers.dev/
