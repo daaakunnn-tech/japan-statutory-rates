@@ -255,6 +255,9 @@ export function getSocialInsurance(prefecture: string, asOfInput?: string, indus
   return { data: core.data, meta: buildMeta(core.sourceIds, socialInsurance.data_as_of, asOf, core.notes, core.verifyIds) };
 }
 
+export const WORKERS_COMP_MERIT_NOTE =
+  "Merit rating system (メリット制): for businesses above a certain size, the rate actually applied may be raised or lowered by up to 40% based on that business's accident record. The rates returned here are the base rates before this adjustment.";
+
 /* ------------------------------------------------------------------ */
 /* Workers' accident compensation insurance (労災保険)                   */
 /* ------------------------------------------------------------------ */
@@ -294,6 +297,7 @@ export function getWorkersComp(asOfInput?: string, industryInput?: string) {
     meta: buildMeta([period.source_id], socialInsurance.data_as_of, asOf, [
       "Workers' accident compensation insurance (労災保険) is paid entirely by the employer on total wages, including bonuses.",
       "Rates are revised about every three years; the next revision is expected on 2027-04-01.",
+      WORKERS_COMP_MERIT_NOTE,
       ...(period.note ? [period.note] : []),
     ], period.verified_by ?? []),
   };
@@ -401,6 +405,7 @@ export function estimateEmployerCost(args: {
       "Monthly salary is treated as the remuneration amount (報酬月額) and mapped to the official standard monthly remuneration grade (標準報酬月額等級).",
       "Each line is rounded separately: employee shares drop fractions of 50 sen or less and round up above 50 sen; employer amounts round 50 sen or more up. Employers may agree on different rounding, and combining lines (e.g. health + nursing care) can differ by 1 yen.",
       "Employment insurance and workers' compensation are calculated on the actual monthly salary.",
+      ...(workersComp ? ["Workers' compensation uses the base rate; " + WORKERS_COMP_MERIT_NOTE] : []),
     ],
   };
   return { data, meta: buildMeta(sourceIds, socialInsurance.data_as_of, asOf, notes, verifyIds) };

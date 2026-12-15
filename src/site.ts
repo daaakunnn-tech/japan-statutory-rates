@@ -422,6 +422,7 @@ ${list
 <p>Workers' accident compensation insurance (労災保険, <em>rosai hoken</em>) is paid <strong>entirely by the employer</strong>; employees pay nothing.
 The premium is the business type's rate, in per mille (‰, parts per thousand), multiplied by the total wages paid, including bonuses.
 For example, 9.5‰ is 0.95% of wages. The rate depends on the business type (事業の種類) and is revised about every three years.
+Under the merit rating system (メリット制), the rate actually applied to a larger business may be raised or lowered by up to 40% based on its accident record; the table shows the base rates before that adjustment.
 The table below has been in effect since <strong>${fmtDate(d.effective_from)}</strong>; the next revision is expected on <strong>Apr 1, 2027</strong>.</p>
 <p>Most office and IT businesses fall under code 94 (other businesses); retail, restaurants and hotels are usually code 98; building construction is code 35.
 Some construction and forestry types have a separate, more complex calculation that is not covered here.</p>

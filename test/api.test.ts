@@ -152,6 +152,7 @@ describe("employer cost estimate", () => {
     expect(line("employment_insurance").employer_jpy).toBe(2593); // 2592.5 -> 2593
     expect(line("workers_comp")).toMatchObject({ employee_jpy: 0, employer_jpy: 915 }); // 3/1000
     expect(body.data.workers_comp_industry.code).toBe("94");
+    expect(body.data.assumptions.join(" ")).toContain("メリット制");
     expect(body.meta.sources.map((s: any) => s.id)).toContain("mhlw-rousai-r06");
   });
 
@@ -324,6 +325,7 @@ describe("workers' compensation rates", () => {
     const all = (await get("/v1/workers-comp?as_of=2026-12-15")).body;
     expect(all.data.industries).toHaveLength(54);
     expect(all.data.effective_from).toBe("2024-04-01");
+    expect(all.meta.notes.join(" ")).toContain("メリット制");
     const one = (await get("/v1/workers-comp?industry=35")).body;
     expect(one.data.industries[0]).toMatchObject({ code: "35", per_mille: 9.5 });
     const forestry = (await get("/v1/workers-comp?industry=03")).body;
