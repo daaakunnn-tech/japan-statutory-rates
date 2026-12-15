@@ -1,0 +1,16 @@
+name: Question or request
+description: Questions, coverage requests or other feedback.
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public. Do not include personal data or confidential information.**
+        We read every issue but cannot guarantee a reply or a response time. This service does not give tax, legal or payroll advice.
+  - type: textarea
+    id: message
+    attributes:
+      label: Your question or request
+    validations:
+      required: true

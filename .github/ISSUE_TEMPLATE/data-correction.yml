@@ -1,0 +1,47 @@
+name: Data correction
+description: A value is wrong, outdated or missing.
+title: "[Data] "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep the data accurate.
+        **This issue is public. Do not include personal data, salaries of real people, or confidential information.**
+  - type: dropdown
+    id: dataset
+    attributes:
+      label: Dataset
+      options:
+        - Minimum wage
+        - Health insurance / nursing care / child support levy
+        - Employees' pension
+        - Employment insurance
+        - Standard remuneration grades
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: prefecture
+    attributes:
+      label: Prefecture (if any)
+      placeholder: e.g. Tokyo
+  - type: input
+    id: date
+    attributes:
+      label: Date you queried
+      placeholder: e.g. 2027-03-01
+  - type: textarea
+    id: current
+    attributes:
+      label: What the service returns
+      description: The request (URL or MCP tool call) and the value you got.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and the official source
+      description: Please link the official Japanese source (government or insurer page) that shows the correct value.
+    validations:
+      required: true

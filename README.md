@@ -66,6 +66,11 @@ npm run validate-data
 npm run dev
 ```
 
+## Contact
+
+- Questions, data corrections and bug reports: [open an issue](https://github.com/daaakunnn-tech/japan-statutory-rates/issues/new/choose). Issues are public, so do not include personal data or confidential information.
+- Security vulnerabilities, or requests from a rights holder about source data: use [private reporting](https://github.com/daaakunnn-tech/japan-statutory-rates/security/advisories/new).
+
 ## License
 
 The code in this repository is not licensed for reuse (all rights reserved). The data is subject to the terms of each original publisher listed on the terms page.

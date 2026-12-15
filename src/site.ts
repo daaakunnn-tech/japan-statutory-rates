@@ -455,7 +455,13 @@ as published, without alteration, with attribution to the publisher.</p>
 <h2>7. Changes and availability</h2>
 <p>The service, its data and these terms may change or be discontinued without notice. Material changes to these terms will be shown on this page.</p>
 <h2>8. Governing law</h2>
-<p>These terms are governed by the laws of Japan.</p>`;
+<p>These terms are governed by the laws of Japan.</p>
+<h2>9. Contact</h2>
+<p>Questions, data corrections and bug reports: please open an issue on <a href="${GITHUB_URL}/issues/new/choose">GitHub Issues</a>.
+Issues are <strong>public</strong>. Do not include personal data, confidential information or credentials in an issue.</p>
+<p>For matters that should not be public (for example a security vulnerability, or a request from a rights holder regarding source data),
+please use GitHub’s <a href="${GITHUB_URL}/security/advisories/new">private reporting</a>.</p>
+<p>We read every report but cannot guarantee a reply or a response time.</p>`;
   return page({
     origin,
     path: "/terms",

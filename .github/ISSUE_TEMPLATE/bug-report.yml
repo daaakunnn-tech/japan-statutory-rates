@@ -1,0 +1,38 @@
+name: Bug report
+description: The API, MCP server or website does not work as documented.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public. Do not include personal data, API keys, tokens or confidential information.**
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where
+      options:
+        - MCP server (/mcp)
+        - REST API (/v1)
+        - Website
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: The request (URL, MCP tool and arguments) or steps to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client (optional)
+      placeholder: e.g. Claude Desktop, Cursor, curl
