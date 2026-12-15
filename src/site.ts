@@ -12,6 +12,7 @@ import {
   getMinimumWage,
   getMinimumWageHistory,
   getSocialInsurance,
+  getWorkersComp,
 } from "./service";
 
 const GLAMA_URL = "https://glama.ai/mcp/connectors/io.github.daaakunnn-tech/japan-statutory-rates";
@@ -103,14 +104,14 @@ ${o.jsonLd ? `<script type="application/ld+json">${JSON.stringify(o.jsonLd).repl
 </head>
 <body>
 <header><a class="brand" href="/">${esc(SERVICE_NAME)}</a>
-<nav><a href="/minimum-wage">Minimum wage</a><a href="/social-insurance">Social insurance</a><a href="/docs">API &amp; MCP</a></nav></header>
+<nav><a href="/minimum-wage">Minimum wage</a><a href="/social-insurance">Social insurance</a><a href="/workers-comp">Workers' comp</a><a href="/docs">API &amp; MCP</a></nav></header>
 <main>
 ${o.body}
 </main>
 <footer>
 ${attribution}
 <p>${esc(DISCLAIMER)}</p>
-<p><a href="/terms">Terms of use &amp; data licenses</a> · <a href="/docs">API &amp; MCP</a> · <a href="/llms.txt">llms.txt</a> · <a href="/openapi.json">OpenAPI</a> · <a href="${GLAMA_URL}">Glama</a> · <a href="${GITHUB_URL}">GitHub</a></p>
+<p><a href="/workers-comp">Workers' comp rates</a> · <a href="/terms">Terms of use &amp; data licenses</a> · <a href="/docs">API &amp; MCP</a> · <a href="/llms.txt">llms.txt</a> · <a href="/openapi.json">OpenAPI</a> · <a href="${GLAMA_URL}">Glama</a> · <a href="${GITHUB_URL}">GitHub</a></p>
 </footer>
 </body>
 </html>`;
@@ -152,7 +153,8 @@ function landingPage(origin: string): string {
 with effective dates and a link to the official source for every value. Available as web pages, a JSON API and an MCP server for AI agents.</p>
 <ul>
 <li><a href="/minimum-wage">Regional minimum wage by prefecture</a> – e.g. Tokyo ${yen(mw.hourly_jpy)}/hour from ${fmtDate(mw.effective_from)}</li>
-<li><a href="/social-insurance">Social insurance rates</a> – health insurance (Kyokai Kenpo) by prefecture, nursing care, child support levy, employees' pension, employment insurance</li>
+<li><a href="/social-insurance">Social insurance rates</a> – health insurance (Kyokai Kenpo) by prefecture, nursing care, child support levy, employer-only child-rearing contribution, employees' pension, employment insurance, with an employer cost estimate based on the official standard remuneration grades</li>
+<li><a href="/workers-comp">Workers' accident compensation insurance rates</a> – all 54 business types (employer-only, per mille of wages)</li>
 <li><a href="/docs">API &amp; MCP docs</a> – REST endpoints, MCP tools, rate limits</li>
 </ul>
 <h2>Why this exists</h2>
@@ -165,7 +167,7 @@ ${ctaBlock("/v1/minimum-wage?prefecture=Tokyo")}`;
     path: "/",
     title: "Japan Minimum Wage & Social Insurance Rates API (English)",
     description:
-      "Official Japanese minimum wages and social insurance rates by prefecture and date, in English, with sources. Web pages, JSON API and MCP server.",
+      "Official Japanese minimum wages, social insurance rates and workers' compensation insurance rates by prefecture, industry and date, in English, with sources. Web pages, JSON API and MCP server.",
     body,
   });
 }
@@ -264,13 +266,14 @@ type SiData = {
   nursing_care_insurance: Split;
   child_support_levy: Split;
   employees_pension: Split;
+  child_rearing_contribution: Split;
   employment_insurance: {
     effective_from: string;
     categories: { industry: string; name_en: string; employee_percent: number; employer_percent: number }[];
   } | null;
   standard_monthly_remuneration_limits_jpy: {
-    health_insurance: { min: number; max: number };
-    employees_pension: { min: number; max: number };
+    health_insurance: { min: number; max: number; grades: number };
+    employees_pension: { min: number; max: number; grades: number };
   };
 };
 
@@ -293,6 +296,7 @@ ${row("Health insurance (Kyokai Kenpo)", d.health_insurance)}
 ${row("Nursing-care insurance (ages 40–64)", d.nursing_care_insurance)}
 ${row("Child and child-rearing support levy", d.child_support_levy)}
 ${row("Employees' pension insurance", d.employees_pension)}
+${row("Child-rearing contribution (子ども・子育て拠出金, employer only)", d.child_rearing_contribution)}
 ${eiRows}
 </tbody></table>`;
 }
@@ -317,7 +321,7 @@ employment insurance has separate employee and employer rates. Health insurance 
 Japan Health Insurance Association (協会けんぽ, Kyokai Kenpo) and differ by prefecture; the national row uses Tokyo.</p>
 ${nationalRatesTable(d)}
 <p class="note">Standard monthly remuneration limits: health insurance ${yen(lim.health_insurance.min)}–${yen(lim.health_insurance.max)}, employees' pension ${yen(lim.employees_pension.min)}–${yen(lim.employees_pension.max)}.
-Not included: workers' accident compensation insurance (employer-only, rate by business type) and the employer-only child-rearing contribution.</p>
+Workers' accident compensation insurance is employer-only and depends on the business type: see <a href="/workers-comp">workers' comp rates by industry</a>.</p>
 <h2>Health insurance rate by prefecture (Kyokai Kenpo)</h2>
 <table><thead><tr><th>Prefecture</th><th class="num">Total rate</th><th class="num">Employee share</th></tr></thead><tbody>${table}</tbody></table>
 ${ctaBlock("/v1/employer-cost?prefecture=Tokyo&monthly_salary_jpy=300000&age=45")}`;
@@ -344,7 +348,8 @@ function socialInsurancePref(origin: string, p: Prefecture): string {
   const res = getSocialInsurance(p.code);
   const d = res.data as SiData;
   const salary = 300000;
-  const est = estimateEmployerCost({ prefecture: p.code, monthly_salary_jpy: salary, age: 45 });
+  const est = estimateEmployerCost({ prefecture: p.code, monthly_salary_jpy: salary, age: 45, workers_comp_industry: "94" });
+  const grades = est.data.standard_monthly_remuneration;
   const lines = est.data.lines
     .map((l) => `<tr><td>${esc(l.item.replace(/_/g, " "))}</td><td class="num">${pct(l.rate_percent)}</td><td class="num">${yen(Math.round(l.employee_jpy))}</td><td class="num">${yen(Math.round(l.employer_jpy))}</td></tr>`)
     .join("\n");
@@ -359,23 +364,85 @@ function socialInsurancePref(origin: string, p: Prefecture): string {
 (${pct(h?.employee_percent)} employee + ${pct(h?.employer_percent)} employer) for premiums from ${fmtDate(h?.effective_from_month)}.</p>
 ${nationalRatesTable(d)}
 <h2>Example: monthly contributions on a ${yen(salary)} salary (age 45)</h2>
+<p>A ${yen(salary)} monthly salary maps to health insurance grade ${grades.health_insurance?.grade} (standard monthly remuneration ${yen(grades.health_insurance?.standard_monthly_remuneration_jpy)})
+and pension grade ${grades.employees_pension?.grade} (${yen(grades.employees_pension?.standard_monthly_remuneration_jpy)}).
+Workers' accident compensation is shown for business type 94 (other businesses, including most office and IT work); <a href="/workers-comp">other business types</a> have different rates.</p>
 <table><thead><tr><th>Item</th><th class="num">Rate</th><th class="num">Employee</th><th class="num">Employer</th></tr></thead><tbody>
 ${lines}
 <tr><th>Total</th><th></th><th class="num">${yen(Math.round(est.data.totals.employee_jpy))}</th><th class="num">${yen(Math.round(est.data.totals.employer_jpy))}</th></tr>
 </tbody></table>
-<p class="note">Approximate: the salary is used as the standard monthly remuneration (the official grade table is not applied) and yen fractions are rounded for display only.
-Excludes workers' accident insurance, the employer-only child-rearing contribution, bonuses and taxes.</p>
+<p class="note">Approximate: the salary is mapped to the official standard monthly remuneration grade (標準報酬月額等級) and each line is rounded to whole yen under the statutory rule.
+Employers may agree on different rounding. Excludes bonuses, the asbestos relief contribution and taxes.</p>
 <h2>Health insurance rate history (${esc(p.en)})</h2>
 <table><thead><tr><th>From premium month</th><th class="num">Total rate</th></tr></thead><tbody>${history}</tbody></table>
 <p><a href="/minimum-wage/${prefSlug(p)}">${esc(p.en)} minimum wage</a> · <a href="/social-insurance">All prefectures</a></p>
-${ctaBlock(`/v1/social-insurance?prefecture=${p.en}`)}`;
+${ctaBlock(`/v1/employer-cost?prefecture=${p.en}&monthly_salary_jpy=300000&age=45&workers_comp_industry=94`)}`;
   return page({
     origin,
     path: `/social-insurance/${prefSlug(p)}`,
     title: `${p.en} Health Insurance & Social Insurance Rates ${today.slice(0, 4)} (Kyokai Kenpo)`,
-    description: `${p.en}, Japan: Kyokai Kenpo health insurance ${pct(h?.total_percent)}, plus nursing care, pension and employment insurance rates with an employer cost example and official sources.`,
+    description: `${p.en}, Japan: Kyokai Kenpo health insurance ${pct(h?.total_percent)}, plus nursing care, pension, child-rearing contribution and employment insurance rates with a grade-based employer cost example and official sources.`,
     body,
     attribution: [...res.meta.attribution, ...est.meta.attribution],
+  });
+}
+
+type WcIndustry = {
+  code: string;
+  category_en: string;
+  category_ja: string;
+  name_en: string;
+  name_ja: string;
+  per_mille: number;
+  percent: number;
+};
+
+function workersCompPage(origin: string): string {
+  const res = getWorkersComp();
+  const d = res.data as { effective_from: string; industries: WcIndustry[] };
+  const groups = new Map<string, WcIndustry[]>();
+  for (const x of d.industries) {
+    const key = `${x.category_en}|${x.category_ja}`;
+    groups.set(key, [...(groups.get(key) ?? []), x]);
+  }
+  const rows = [...groups.entries()]
+    .map(([key, list]) => {
+      const [en, ja] = key.split("|");
+      return `<tr><th colspan="5">${esc(en)} <span class="note">${esc(ja)}</span></th></tr>
+${list
+  .map(
+    (x) =>
+      `<tr><td>${esc(x.code)}</td><td>${esc(x.name_en)}</td><td>${esc(x.name_ja)}</td><td class="num">${x.per_mille}</td><td class="num">${pct(x.percent)}</td></tr>`,
+  )
+  .join("\n")}`;
+    })
+    .join("\n");
+  const body = `
+<h1>Japan workers' accident compensation insurance rates by industry</h1>
+<p>Workers' accident compensation insurance (労災保険, <em>rosai hoken</em>) is paid <strong>entirely by the employer</strong>; employees pay nothing.
+The premium is the business type's rate, in per mille (‰, parts per thousand), multiplied by the total wages paid, including bonuses.
+For example, 9.5‰ is 0.95% of wages. The rate depends on the business type (事業の種類) and is revised about every three years.
+The table below has been in effect since <strong>${fmtDate(d.effective_from)}</strong>; the next revision is expected on <strong>Apr 1, 2027</strong>.</p>
+<p>Most office and IT businesses fall under code 94 (other businesses); retail, restaurants and hotels are usually code 98; building construction is code 35.
+Some construction and forestry types have a separate, more complex calculation that is not covered here.</p>
+<table><thead><tr><th>Code</th><th>Business type</th><th>事業の種類</th><th class="num">Rate (‰)</th><th class="num">Rate (%)</th></tr></thead>
+<tbody>${rows}</tbody></table>
+<p><a href="/social-insurance">Social insurance rates by prefecture</a></p>
+${ctaBlock("/v1/workers-comp?industry=94")}`;
+  return page({
+    origin,
+    path: "/workers-comp",
+    title: "Japan Workers' Accident Compensation Insurance Rates by Industry (All 54 Business Types)",
+    description: `Workers' accident compensation insurance (労災保険) rates for all 54 business types in Japan, employer-only, per mille of wages, in effect since ${fmtDate(d.effective_from)}, with official source.`,
+    body,
+    attribution: res.meta.attribution,
+    jsonLd: datasetLd({
+      origin,
+      path: "/workers-comp",
+      name: "Japan workers' accident compensation insurance rates by business type",
+      description: "Workers' accident compensation insurance (労災保険) rates in per mille of wages for the 54 business types in Japan.",
+      dateModified: socialInsurance.data_as_of,
+    }),
   });
 }
 
@@ -398,19 +465,25 @@ Dates are interpreted in Japan time. Prefectures accept English names, Japanese 
 <pre>GET /v1/minimum-wage?prefecture=Tokyo&amp;as_of=2026-11-01
 GET /v1/minimum-wage/history?prefecture=Osaka
 GET /v1/social-insurance?prefecture=Fukuoka&amp;industry=general
-GET /v1/employer-cost?prefecture=Tokyo&amp;monthly_salary_jpy=300000&amp;age=45
+GET /v1/workers-comp?industry=94&amp;as_of=2026-12-15
+GET /v1/employer-cost?prefecture=Tokyo&amp;monthly_salary_jpy=300000&amp;age=45&amp;workers_comp_industry=94
 GET /v1/changes?since=2026-01-01&amp;category=minimum_wage
 GET /v1/sources</pre>
+<p><code>/v1/workers-comp</code> lists the 54 workers' accident compensation business types with their employer-only rate in per mille and percent (optional <code>industry</code> as a 2-digit code, <code>as_of</code>).
+<code>/v1/employer-cost</code> maps the salary to the official standard monthly remuneration grade (health insurance 50 grades, employees' pension 32 grades), rounds each line to whole yen,
+adds the employer-only child-rearing contribution, and adds workers' compensation when <code>workers_comp_industry</code> (2-digit code) is given.
+The response includes <code>data.standard_monthly_remuneration</code> with the grades used.
+<code>/v1/changes</code> categories: <code>minimum_wage</code>, <code>health_insurance</code>, <code>nursing_care_insurance</code>, <code>child_support_levy</code>, <code>employees_pension</code>, <code>employment_insurance</code>, <code>standard_remuneration</code>, <code>workers_comp</code>.</p>
 <h2>Limits</h2>
 <p>The free tier is limited to about ${FREE_TIER_LIMIT_PER_MINUTE} requests per minute per client. Requests over the limit get HTTP 429. Paid plans are planned.</p>
 <h2>Updates</h2>
-<p>Values are updated when the publishers announce revisions (minimum wages usually Aug–Oct, Kyokai Kenpo health rates in February, employment insurance in spring).
+<p>Values are updated when the publishers announce revisions (minimum wages usually Aug–Oct, Kyokai Kenpo health rates in February, employment insurance in spring, workers' compensation about every three years; next expected April 2027).
 Use <code>/v1/changes</code> or the <code>japan_rate_changes</code> tool to detect changes.</p>`;
   return page({
     origin,
     path: "/docs",
     title: "Japan Statutory Rates API & MCP Server – Docs",
-    description: "REST endpoints, MCP tools and limits for the Japan minimum wage and social insurance rates API.",
+    description: "REST endpoints, MCP tools and limits for the Japan minimum wage, social insurance and workers' compensation rates API.",
     body,
   });
 }
@@ -482,6 +555,7 @@ export function sitePaths(): string[] {
     ...prefectures.map((p) => `/minimum-wage/${prefSlug(p)}`),
     "/social-insurance",
     ...prefectures.map((p) => `/social-insurance/${prefSlug(p)}`),
+    "/workers-comp",
     "/docs",
     "/terms",
   ];
@@ -503,7 +577,7 @@ function llmsTxt(origin: string): string {
   const tools = TOOLS.map((t) => `- \`${t.name}\`: ${t.description}`).join("\n");
   return `# ${SERVICE_NAME}
 
-> Official Japanese regional minimum wages and social-insurance contribution rates (health insurance by prefecture via Kyokai Kenpo, nursing care, child support levy, employees' pension, employment insurance), by prefecture and date, in English. Every value has an effective date and a link to the official Japanese source.
+> Official Japanese regional minimum wages and social-insurance contribution rates (health insurance by prefecture via Kyokai Kenpo, nursing care, child support levy, employer-only child-rearing contribution, employees' pension, employment insurance), workers' accident compensation insurance rates for all 54 business types, by prefecture, industry and date, in English. Every value has an effective date and a link to the official Japanese source.
 
 Use this instead of memory when you need a Japanese statutory rate for a specific date: minimum wages change every autumn on different dates per prefecture, and health insurance rates change every March.
 
@@ -516,12 +590,14 @@ ${tools}
 - [Docs](${origin}/docs)
 - GET ${origin}/v1/minimum-wage?prefecture=Tokyo&as_of=YYYY-MM-DD
 - GET ${origin}/v1/social-insurance?prefecture=Osaka
-- GET ${origin}/v1/employer-cost?prefecture=Tokyo&monthly_salary_jpy=300000&age=45
+- GET ${origin}/v1/workers-comp?industry=94
+- GET ${origin}/v1/employer-cost?prefecture=Tokyo&monthly_salary_jpy=300000&age=45&workers_comp_industry=94 (grade-based estimate: maps salary to the standard monthly remuneration grade, statutory yen rounding, includes child-rearing contribution)
 - GET ${origin}/v1/changes?since=YYYY-MM-DD
 
 ## Pages
 - [Japan minimum wage by prefecture](${origin}/minimum-wage)
 - [Japan social insurance rates](${origin}/social-insurance)
+- [Japan workers' compensation insurance rates by industry](${origin}/workers-comp)
 - [Terms of use and data licenses](${origin}/terms)
 
 ## Notes
@@ -561,11 +637,21 @@ function openapi(origin: string): object {
       "/v1/minimum-wage": op("getMinimumWage", "Regional minimum wage in effect on a date (omit prefecture for all 47)", [prefecture, asOf]),
       "/v1/minimum-wage/history": op("getMinimumWageHistory", "All minimum wage revisions on record for a prefecture", [req(prefecture)]),
       "/v1/social-insurance": op("getSocialInsurance", "Social insurance rates for a prefecture and date", [req(prefecture), asOf, industry]),
-      "/v1/employer-cost": op("estimateEmployerCost", "Approximate monthly employee/employer social insurance contributions", [
+      "/v1/employer-cost": op("estimateEmployerCost", "Approximate monthly employee/employer contributions (standard remuneration grade based, optional workers' compensation)", [
         req(prefecture),
         req({ name: "monthly_salary_jpy", in: "query", schema: { type: "number" } }),
         { name: "age", in: "query", schema: { type: "integer" } },
         industry,
+        asOf,
+        {
+          name: "workers_comp_industry",
+          in: "query",
+          schema: { type: "string", pattern: "^[0-9]{2}$" },
+          description: "Optional 2-digit MHLW workers' compensation business-type code (e.g. 94). Adds a workers_comp line. See /v1/workers-comp.",
+        },
+      ]),
+      "/v1/workers-comp": op("getWorkersComp", "Workers' accident compensation insurance rates by business type (employer-only, per mille of wages)", [
+        { name: "industry", in: "query", schema: { type: "string" }, description: "2-digit MHLW business-type code (e.g. 94); omit for all 54." },
         asOf,
       ]),
       "/v1/changes": op("getChanges", "Rate changes effective on or after a date (newest first)", [
@@ -575,7 +661,7 @@ function openapi(origin: string): object {
           in: "query",
           schema: {
             type: "string",
-            enum: ["minimum_wage", "health_insurance", "nursing_care_insurance", "child_support_levy", "employees_pension", "employment_insurance"],
+            enum: ["minimum_wage", "health_insurance", "nursing_care_insurance", "child_support_levy", "employees_pension", "employment_insurance", "standard_remuneration", "workers_comp"],
           },
         },
       ]),
@@ -634,6 +720,8 @@ export function routeSite(url: URL, request: Request): Response | null {
       return html(minimumWageIndex(origin));
     case "/social-insurance":
       return html(socialInsuranceIndex(origin));
+    case "/workers-comp":
+      return html(workersCompPage(origin));
     case "/docs":
       return html(docsPage(origin));
     case "/terms":

@@ -138,6 +138,45 @@ describe("employer cost estimate", () => {
     expect(body.data.lines.some((l: any) => l.item === "nursing_care_insurance")).toBe(false);
   });
 
+  it("maps salary to the standard remuneration grade and adds employer-only items", async () => {
+    const { body } = await get(
+      "/v1/employer-cost?prefecture=Tokyo&monthly_salary_jpy=305000&age=45&workers_comp_industry=94&as_of=2026-05-01",
+    );
+    const line = (k: string) => body.data.lines.find((l: any) => l.item === k);
+    expect(body.data.standard_monthly_remuneration.health_insurance).toEqual({ grade: 22, standard_monthly_remuneration_jpy: 300000 });
+    expect(body.data.standard_monthly_remuneration.employees_pension).toEqual({ grade: 19, standard_monthly_remuneration_jpy: 300000 });
+    expect(line("health_insurance").employee_jpy).toBe(14775);
+    expect(line("employees_pension").employee_jpy).toBe(27450);
+    expect(line("child_rearing_contribution")).toMatchObject({ employee_jpy: 0, employer_jpy: 1080 }); // 300000 * 0.36%
+    expect(line("employment_insurance").employee_jpy).toBe(1525);
+    expect(line("employment_insurance").employer_jpy).toBe(2593); // 2592.5 -> 2593
+    expect(line("workers_comp")).toMatchObject({ employee_jpy: 0, employer_jpy: 915 }); // 3/1000
+    expect(body.data.workers_comp_industry.code).toBe("94");
+    expect(body.meta.sources.map((s: any) => s.id)).toContain("mhlw-rousai-r06");
+  });
+
+  it("applies statutory rounding to employee and employer shares", async () => {
+    const { body } = await get("/v1/employer-cost?prefecture=Tokyo&monthly_salary_jpy=300100&as_of=2026-05-01");
+    const ei = body.data.lines.find((l: any) => l.item === "employment_insurance");
+    expect(ei.employee_jpy).toBe(1500); // 1500.5: 50 sen or less is dropped
+    expect(ei.employer_jpy).toBe(2551); // 2550.85
+  });
+
+  it("uses the raised pension ceiling from September 2027", async () => {
+    const before = (await get("/v1/employer-cost?prefecture=Tokyo&monthly_salary_jpy=1000000&age=30&as_of=2027-08-01")).body;
+    const after = (await get("/v1/employer-cost?prefecture=Tokyo&monthly_salary_jpy=1000000&age=30&as_of=2027-09-01")).body;
+    const base = (b: any) => b.data.lines.find((l: any) => l.item === "employees_pension").base_jpy;
+    expect(base(before)).toBe(650000);
+    expect(base(after)).toBe(680000);
+    expect(after.data.standard_monthly_remuneration.employees_pension.grade).toBe(33);
+  });
+
+  it("rejects an unknown workers' comp industry", async () => {
+    const res = await get("/v1/employer-cost?prefecture=Tokyo&monthly_salary_jpy=300000&workers_comp_industry=00");
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe("invalid_workers_comp_industry");
+  });
+
   it("validates salary", async () => {
     expect((await get("/v1/employer-cost?prefecture=Tokyo&monthly_salary_jpy=-5")).status).toBe(400);
   });
@@ -173,7 +212,7 @@ describe("MCP", () => {
   it("lists tools with schemas", async () => {
     const { body } = await rpc({ jsonrpc: "2.0", id: 2, method: "tools/list" });
     const names = body.result.tools.map((t: any) => t.name);
-    expect(names).toEqual(["japan_minimum_wage", "japan_social_insurance_rates", "japan_employer_cost_estimate", "japan_rate_changes"]);
+    expect(names).toEqual(["japan_minimum_wage", "japan_social_insurance_rates", "japan_employer_cost_estimate", "japan_workers_comp_rates", "japan_rate_changes"]);
     for (const t of body.result.tools) expect(t.inputSchema.type).toBe("object");
   });
 
@@ -230,11 +269,21 @@ describe("site pages", () => {
   it("renders every sitemap URL with status 200", async () => {
     const xml = await (await page("/sitemap.xml")).text();
     const paths = [...xml.matchAll(/<loc>https:\/\/example\.test([^<]*)<\/loc>/g)].map((m) => m[1]!);
-    expect(paths.length).toBe(2 + 2 * 47 + 3);
+    expect(paths.length).toBe(2 + 2 * 47 + 4);
     for (const p of paths) {
       const r = await page(p);
       expect(r.status, p).toBe(200);
     }
+  });
+
+  it("renders the workers' comp page and documents the endpoint in OpenAPI", async () => {
+    const r = await page("/workers-comp");
+    expect(r.status).toBe(200);
+    const h = await r.text();
+    expect(h).toContain("Workers");
+    expect(h).toMatch(/<td>35<\/td>[^\n]*<td class="num">9\.5<\/td>/);
+    const spec = (await (await page("/openapi.json")).json()) as { paths: Record<string, unknown> };
+    expect(Object.keys(spec.paths)).toContain("/v1/workers-comp");
   });
 
   it("shows the Kyokai Kenpo attribution on social insurance pages", async () => {
@@ -267,5 +316,22 @@ describe("free tier rate limit", () => {
     expect(mcp.status).toBe(429);
     const html = await route(new Request("https://example.test/minimum-wage"), env);
     expect(html.status).toBe(200);
+  });
+});
+
+describe("workers' compensation rates", () => {
+  it("lists 54 business types and looks one up by code", async () => {
+    const all = (await get("/v1/workers-comp?as_of=2026-12-15")).body;
+    expect(all.data.industries).toHaveLength(54);
+    expect(all.data.effective_from).toBe("2024-04-01");
+    const one = (await get("/v1/workers-comp?industry=35")).body;
+    expect(one.data.industries[0]).toMatchObject({ code: "35", per_mille: 9.5 });
+    const forestry = (await get("/v1/workers-comp?industry=03")).body;
+    expect(forestry.data.industries[0].per_mille).toBe(52);
+  });
+
+  it("reports the pension ceiling change in the change feed", async () => {
+    const { body } = await get("/v1/changes?since=2027-01-01&category=standard_remuneration");
+    expect(body.data.changes.map((c: any) => c.effective_from)).toEqual(["2029-09-01", "2028-09-01", "2027-09-01"]);
   });
 });

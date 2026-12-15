@@ -17,6 +17,9 @@ Official Japanese **regional minimum wages** and **social insurance contribution
 | Health insurance rates (Kyokai Kenpo / 協会けんぽ) | 47 prefectures, FY2025–FY2026 | Japan Health Insurance Association |
 | Nursing-care insurance, child and child-rearing support levy | FY2025–FY2026 | Japan Health Insurance Association, cross-checked with the Children and Families Agency |
 | Employees' pension insurance | 18.3% (fixed since Sep 2017) | Japan Pension Service, cross-checked with the Employees' Pension Insurance Act |
+| Child-rearing contribution (子ども・子育て拠出金), employer-only | 0.36% of the pension standard remuneration | Japan Pension Service / Children and Families Agency |
+| Standard monthly remuneration grades (標準報酬月額等級) | Health insurance 50 grades, employees' pension 32 grades, including the scheduled pension ceiling increases (680,000 yen from Sep 2027, 710,000 from Sep 2028, 750,000 from Sep 2029) | Japan Health Insurance Association, Japan Pension Service |
+| Workers' accident compensation insurance (労災保険), employer-only | 54 business types, per mille of wages, in effect since 2024-04-01 (next revision expected 2027-04-01) | Ministry of Health, Labour and Welfare |
 | Employment insurance | FY2025–FY2026, 3 business categories | Ministry of Health, Labour and Welfare (PDL1.0) |
 
 ## MCP tools
@@ -25,7 +28,8 @@ Official Japanese **regional minimum wages** and **social insurance contribution
 |---|---|
 | `japan_minimum_wage` | Minimum wage in effect on a date, for one or all prefectures, or the revision history |
 | `japan_social_insurance_rates` | Health, nursing-care, child-support levy, pension and employment insurance rates for a prefecture and date |
-| `japan_employer_cost_estimate` | Approximate monthly employee/employer contributions for a salary |
+| `japan_workers_comp_rates` | Workers' accident compensation insurance rates by business type (employer-only, per mille of wages) |
+| `japan_employer_cost_estimate` | Monthly employee/employer contributions for a salary, based on the standard remuneration grade, with statutory yen rounding, the child-rearing contribution and optional workers' compensation |
 | `japan_rate_changes` | Changes effective on or after a date, including announced future changes |
 
 Client configuration example:
@@ -43,9 +47,12 @@ Client configuration example:
 ```
 GET /v1/minimum-wage?prefecture=Tokyo&as_of=2026-11-01
 GET /v1/social-insurance?prefecture=Osaka&industry=general
-GET /v1/employer-cost?prefecture=Tokyo&monthly_salary_jpy=300000&age=45
-GET /v1/changes?since=2026-01-01
+GET /v1/workers-comp?industry=94
+GET /v1/employer-cost?prefecture=Tokyo&monthly_salary_jpy=300000&age=45&workers_comp_industry=94
+GET /v1/changes?since=2026-01-01&category=workers_comp
 ```
+
+The employer-cost response includes `data.standard_monthly_remuneration` (the health insurance and pension grades used), a `child_rearing_contribution` line, and a `workers_comp` line when `workers_comp_industry` (2-digit business-type code) is given.
 
 The free tier allows about 60 requests per minute per client.
 

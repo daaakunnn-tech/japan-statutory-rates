@@ -69,11 +69,37 @@ export interface EmploymentInsurancePeriod {
   categories: EmploymentCategory[];
 }
 
-export interface RemunerationLimits {
-  min_jpy: number;
-  max_jpy: number;
+export interface RemunerationGrade {
+  grade: number;
+  /** standard monthly remuneration (標準報酬月額) */
+  monthly_jpy: number;
+  /** actual monthly remuneration range: from_jpy <= salary < to_jpy (to_jpy null = no upper bound) */
+  from_jpy: number;
+  to_jpy: number | null;
+}
+
+export interface GradeTablePeriod {
+  effective_from_month: string;
   source_id: string;
   verified_by?: string[];
+  grades: RemunerationGrade[];
+}
+
+export interface WorkersCompIndustry {
+  code: string;
+  category_en: string;
+  category_ja: string;
+  name_en: string;
+  name_ja: string;
+  per_mille: number;
+}
+
+export interface WorkersCompPeriod {
+  effective_from: string; // YYYY-MM-DD
+  source_id: string;
+  verified_by?: string[];
+  note?: string;
+  industries: WorkersCompIndustry[];
 }
 
 export interface SocialInsuranceData {
@@ -85,10 +111,12 @@ export interface SocialInsuranceData {
   child_support_levy: MonthlyRatePeriod[];
   pension: MonthlyRatePeriod[];
   employment_insurance: EmploymentInsurancePeriod[];
-  standard_remuneration: {
-    health: RemunerationLimits;
-    pension: RemunerationLimits;
+  child_rearing_contribution: MonthlyRatePeriod[];
+  standard_remuneration_grades: {
+    health: GradeTablePeriod[];
+    pension: GradeTablePeriod[];
   };
+  workers_comp: WorkersCompPeriod[];
 }
 
 export const prefectures = prefecturesJson as Prefecture[];

@@ -5,6 +5,7 @@ import {
   prefectures,
   socialInsurance,
   type EmploymentCategory,
+  type GradeTablePeriod,
   type MinWageRevision,
   type Prefecture,
   type Source,
@@ -71,6 +72,27 @@ function prefOut(p: Prefecture) {
 const round2 = (n: number) => Math.round(n * 100) / 100;
 /** Percent values are kept to 3 decimals so that halves of odd rates (e.g. 10.13% -> 5.065%) stay exact. */
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
+
+/** Employee share deducted from wages: fractions of 50 sen or less are dropped, more than 50 sen rounds up. */
+export function roundEmployeeShare(yen: number): number {
+  const sen = Math.round(yen * 100);
+  const r = sen % 100;
+  return (sen - r) / 100 + (r > 50 ? 1 : 0);
+}
+/** Other amounts: fractions under 50 sen are dropped, 50 sen or more rounds up (通貨の単位及び貨幣の発行等に関する法律 第3条). */
+export function roundEmployerShare(yen: number): number {
+  const sen = Math.round(yen * 100);
+  const r = sen % 100;
+  return (sen - r) / 100 + (r >= 50 ? 1 : 0);
+}
+
+function gradeFor(table: GradeTablePeriod, salary: number) {
+  const g = table.grades.find((x) => salary >= x.from_jpy && (x.to_jpy === null || salary < x.to_jpy))!;
+  return { grade: g.grade, standard_monthly_remuneration_jpy: g.monthly_jpy };
+}
+function limitsOf(table: GradeTablePeriod) {
+  return { min: table.grades[0]!.monthly_jpy, max: table.grades.at(-1)!.monthly_jpy, grades: table.grades.length, effective_from_month: table.effective_from_month };
+}
 
 /* ------------------------------------------------------------------ */
 /* Minimum wage                                                        */
@@ -164,6 +186,12 @@ function socialInsuranceCore(p: Prefecture, asOf: string, industry?: EmploymentC
     verifyIds.push(...(pe.verified_by ?? []));
   }
 
+  const crc = pickEffective(si.child_rearing_contribution, (x) => x.effective_from_month, month);
+  if (crc) sourceIds.push(crc.source_id);
+  else notes.push(`Child-rearing contribution (子ども・子育て拠出金): no data for ${month}.`);
+  const hg = pickEffective(si.standard_remuneration_grades.health, (x) => x.effective_from_month, month);
+  const pg = pickEffective(si.standard_remuneration_grades.pension, (x) => x.effective_from_month, month);
+
   const ei = pickEffective(si.employment_insurance, (x) => x.effective_from, asOf);
   if (ei) sourceIds.push(ei.source_id);
   const categories = ei ? (industry ? ei.categories.filter((c) => c.id === industry) : ei.categories) : [];
@@ -197,14 +225,26 @@ function socialInsuranceCore(p: Prefecture, asOf: string, industry?: EmploymentC
           })),
         }
       : null,
+    child_rearing_contribution: crc
+      ? {
+          total_percent: crc.rate_percent,
+          employee_percent: 0,
+          employer_percent: crc.rate_percent,
+          effective_from_month: crc.effective_from_month,
+          applies_to: "Employer-only, on the employees' pension standard remuneration (子ども・子育て拠出金)",
+        }
+      : null,
     standard_monthly_remuneration_limits_jpy: {
-      health_insurance: { min: si.standard_remuneration.health.min_jpy, max: si.standard_remuneration.health.max_jpy },
-      employees_pension: { min: si.standard_remuneration.pension.min_jpy, max: si.standard_remuneration.pension.max_jpy },
+      health_insurance: hg ? limitsOf(hg) : null,
+      employees_pension: pg ? limitsOf(pg) : null,
     },
   };
-  sourceIds.push(si.standard_remuneration.health.source_id, si.standard_remuneration.pension.source_id);
-  verifyIds.push(...(si.standard_remuneration.health.verified_by ?? []), ...(si.standard_remuneration.pension.verified_by ?? []));
-  return { data, sourceIds, verifyIds, notes, raw: { healthRate, nc, cs, pe, categories } };
+  for (const t of [hg, pg]) {
+    if (!t) continue;
+    sourceIds.push(t.source_id);
+    verifyIds.push(...(t.verified_by ?? []));
+  }
+  return { data, sourceIds, verifyIds, notes, raw: { healthRate, nc, cs, pe, crc, hg, pg, categories } };
 }
 
 export function getSocialInsurance(prefecture: string, asOfInput?: string, industryInput?: string) {
@@ -216,6 +256,50 @@ export function getSocialInsurance(prefecture: string, asOfInput?: string, indus
 }
 
 /* ------------------------------------------------------------------ */
+/* Workers' accident compensation insurance (労災保険)                   */
+/* ------------------------------------------------------------------ */
+
+function workersCompPeriod(asOf: string) {
+  return pickEffective(socialInsurance.workers_comp, (x) => x.effective_from, asOf);
+}
+
+function resolveWorkersCompIndustry(period: NonNullable<ReturnType<typeof workersCompPeriod>>, input: string) {
+  const q = input.trim();
+  const code = q === "03" ? "02" : q;
+  const hit =
+    period.industries.find((x) => x.code === code) ??
+    period.industries.find((x) => x.name_ja === q || x.name_en.toLowerCase() === q.toLowerCase());
+  if (!hit) {
+    throw new ApiError(
+      400,
+      "invalid_workers_comp_industry",
+      `Unknown workers' compensation industry: "${input}"`,
+      "Use a 2-digit MHLW business-type code (e.g. '94' for most office/IT businesses, '98' for retail/restaurants, '35' for building construction). List them with GET /v1/workers-comp.",
+    );
+  }
+  return hit;
+}
+
+export function getWorkersComp(asOfInput?: string, industryInput?: string) {
+  const asOf = parseDate(asOfInput);
+  const period = workersCompPeriod(asOf);
+  if (!period) throw new ApiError(404, "no_data", `No workers' compensation rates on record for ${asOf}.`);
+  const list = industryInput ? [resolveWorkersCompIndustry(period, industryInput)] : period.industries;
+  return {
+    data: {
+      effective_from: period.effective_from,
+      unit: "per mille of total wages (employer-only)",
+      industries: list.map((x) => ({ ...x, percent: round3(x.per_mille / 10) })),
+    },
+    meta: buildMeta([period.source_id], socialInsurance.data_as_of, asOf, [
+      "Workers' accident compensation insurance (労災保険) is paid entirely by the employer on total wages, including bonuses.",
+      "Rates are revised about every three years; the next revision is expected on 2027-04-01.",
+      ...(period.note ? [period.note] : []),
+    ], period.verified_by ?? []),
+  };
+}
+
+/* ------------------------------------------------------------------ */
 /* Employer cost estimate                                              */
 /* ------------------------------------------------------------------ */
 
@@ -224,6 +308,7 @@ export function estimateEmployerCost(args: {
   monthly_salary_jpy: number | string;
   age?: number | string;
   industry?: string;
+  workers_comp_industry?: string;
   as_of?: string;
 }) {
   const asOf = parseDate(args.as_of);
@@ -239,35 +324,37 @@ export function estimateEmployerCost(args: {
   }
   const industry = parseIndustry(args.industry) ?? "general";
   const core = socialInsuranceCore(p, asOf, industry);
-  const { healthRate, nc, cs, pe, categories } = core.raw;
-  const lim = socialInsurance.standard_remuneration;
-  const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
-  const healthBase = clamp(salary, lim.health.min_jpy, lim.health.max_jpy);
-  const pensionBase = clamp(salary, lim.pension.min_jpy, lim.pension.max_jpy);
+  const { healthRate, nc, cs, pe, crc, hg, pg, categories } = core.raw;
+  const healthGrade = hg ? gradeFor(hg, salary) : null;
+  const pensionGrade = pg ? gradeFor(pg, salary) : null;
+  const sourceIds = [...core.sourceIds];
+  const verifyIds = [...core.verifyIds];
 
   type Line = { item: string; base_jpy: number; rate_percent: number; employee_jpy: number; employer_jpy: number };
   const lines: Line[] = [];
   const halfLine = (item: string, base: number, rate: number): Line => {
-    const each = round2((base * rate) / 100 / 2);
-    return { item, base_jpy: base, rate_percent: rate, employee_jpy: each, employer_jpy: each };
+    const half = (base * rate) / 100 / 2;
+    return { item, base_jpy: base, rate_percent: rate, employee_jpy: roundEmployeeShare(half), employer_jpy: roundEmployerShare(half) };
   };
   const notes = [...core.notes];
-  if (healthRate !== undefined) lines.push(halfLine("health_insurance", healthBase, healthRate));
-  if (nc) {
+  const under75 = age === undefined || age < 75;
+  const pensionInsured = age === undefined || age < 70;
+  if (healthRate !== undefined && healthGrade && under75) lines.push(halfLine("health_insurance", healthGrade.standard_monthly_remuneration_jpy, healthRate));
+  if (nc && healthGrade) {
     if (age === undefined) notes.push("Nursing-care insurance excluded because age was not given (it applies to ages 40-64).");
-    else if (age >= 40 && age < 65) lines.push(halfLine("nursing_care_insurance", healthBase, nc.rate_percent));
+    else if (age >= 40 && age < 65) lines.push(halfLine("nursing_care_insurance", healthGrade.standard_monthly_remuneration_jpy, nc.rate_percent));
   }
-  if (cs) lines.push(halfLine("child_support_levy", healthBase, cs.rate_percent));
-  if (pe) {
-    if (age !== undefined && age >= 70) notes.push("Employees' pension excluded: employees aged 70+ are not insured.");
-    else lines.push(halfLine("employees_pension", pensionBase, pe.rate_percent));
-  }
-  if (age !== undefined && age >= 75) {
-    const i = lines.findIndex((l) => l.item === "health_insurance");
-    if (i >= 0) lines.splice(i, 1);
-    const j = lines.findIndex((l) => l.item === "child_support_levy");
-    if (j >= 0) lines.splice(j, 1);
-    notes.push("Health insurance excluded: persons aged 75+ move to the Late-Stage Elderly Medical Care System (後期高齢者医療制度).");
+  if (cs && healthGrade && under75) lines.push(halfLine("child_support_levy", healthGrade.standard_monthly_remuneration_jpy, cs.rate_percent));
+  if (!under75) notes.push("Health insurance excluded: persons aged 75+ move to the Late-Stage Elderly Medical Care System (後期高齢者医療制度).");
+  if (pe && pensionGrade) {
+    if (!pensionInsured) notes.push("Employees' pension and the child-rearing contribution excluded: employees aged 70+ are not insured.");
+    else {
+      lines.push(halfLine("employees_pension", pensionGrade.standard_monthly_remuneration_jpy, pe.rate_percent));
+      if (crc) {
+        const base = pensionGrade.standard_monthly_remuneration_jpy;
+        lines.push({ item: "child_rearing_contribution", base_jpy: base, rate_percent: crc.rate_percent, employee_jpy: 0, employer_jpy: roundEmployerShare((base * crc.rate_percent) / 100) });
+      }
+    }
   }
   const ec = categories[0];
   if (ec) {
@@ -275,33 +362,48 @@ export function estimateEmployerCost(args: {
       item: "employment_insurance",
       base_jpy: salary,
       rate_percent: round2((ec.employee_per_mille + ec.employer_per_mille) / 10),
-      employee_jpy: round2((salary * ec.employee_per_mille) / 1000),
-      employer_jpy: round2((salary * ec.employer_per_mille) / 1000),
+      employee_jpy: roundEmployeeShare((salary * ec.employee_per_mille) / 1000),
+      employer_jpy: roundEmployerShare((salary * ec.employer_per_mille) / 1000),
     });
   }
+  let workersComp: { code: string; name_en: string; name_ja: string; per_mille: number } | null = null;
+  const wcp = workersCompPeriod(asOf);
+  if (args.workers_comp_industry && wcp) {
+    const x = resolveWorkersCompIndustry(wcp, args.workers_comp_industry);
+    workersComp = { code: x.code, name_en: x.name_en, name_ja: x.name_ja, per_mille: x.per_mille };
+    lines.push({ item: "workers_comp", base_jpy: salary, rate_percent: round3(x.per_mille / 10), employee_jpy: 0, employer_jpy: roundEmployerShare((salary * x.per_mille) / 1000) });
+    sourceIds.push(wcp.source_id);
+    verifyIds.push(...(wcp.verified_by ?? []));
+  } else {
+    notes.push("Workers' accident compensation insurance (労災保険) excluded: pass workers_comp_industry (2-digit MHLW code, e.g. '94' for most office/IT businesses) to include it.");
+  }
 
-  const sum = (k: "employee_jpy" | "employer_jpy") => round2(lines.reduce((a, l) => a + l[k], 0));
+  const sum = (k: "employee_jpy" | "employer_jpy") => lines.reduce((a, l) => a + l[k], 0);
   const data = {
     prefecture: prefOut(p),
     premium_month: asOf.slice(0, 7),
     monthly_salary_jpy: salary,
     age: age ?? null,
     industry,
+    workers_comp_industry: workersComp,
+    standard_monthly_remuneration: {
+      health_insurance: healthGrade,
+      employees_pension: pensionGrade,
+    },
     estimate_type: "approximate",
     lines,
     totals: { employee_jpy: sum("employee_jpy"), employer_jpy: sum("employer_jpy") },
     excluded: [
-      "Workers' accident compensation insurance (労災保険): employer-only, rate depends on business type.",
-      "Child-rearing contribution (子ども・子育て拠出金): employer-only.",
       "Bonuses (標準賞与額) and income tax / resident tax withholding.",
+      "General contribution for asbestos health damage relief (一般拠出金), employer-only.",
     ],
     assumptions: [
-      "Standard monthly remuneration (標準報酬月額) is approximated by the salary clamped to the min/max limits; the official grade table is not applied.",
-      "No rounding of yen fractions is applied (rounding rules vary by employer).",
-      "Employment insurance is calculated on the actual monthly salary.",
+      "Monthly salary is treated as the remuneration amount (報酬月額) and mapped to the official standard monthly remuneration grade (標準報酬月額等級).",
+      "Each line is rounded separately: employee shares drop fractions of 50 sen or less and round up above 50 sen; employer amounts round 50 sen or more up. Employers may agree on different rounding, and combining lines (e.g. health + nursing care) can differ by 1 yen.",
+      "Employment insurance and workers' compensation are calculated on the actual monthly salary.",
     ],
   };
-  return { data, meta: buildMeta(core.sourceIds, socialInsurance.data_as_of, asOf, notes, core.verifyIds) };
+  return { data, meta: buildMeta(sourceIds, socialInsurance.data_as_of, asOf, notes, verifyIds) };
 }
 
 /* ------------------------------------------------------------------ */
@@ -309,7 +411,15 @@ export function estimateEmployerCost(args: {
 /* ------------------------------------------------------------------ */
 
 export interface ChangeEvent {
-  category: "minimum_wage" | "health_insurance" | "nursing_care_insurance" | "child_support_levy" | "employees_pension" | "employment_insurance";
+  category:
+    | "minimum_wage"
+    | "health_insurance"
+    | "nursing_care_insurance"
+    | "child_support_levy"
+    | "employees_pension"
+    | "employment_insurance"
+    | "standard_remuneration"
+    | "workers_comp";
   effective_from: string;
   jurisdiction: { code: string; name_en: string; name_ja: string } | "national";
   summary_en: string;
@@ -325,6 +435,8 @@ export const CHANGE_CATEGORIES: ChangeEvent["category"][] = [
   "child_support_levy",
   "employees_pension",
   "employment_insurance",
+  "standard_remuneration",
+  "workers_comp",
 ];
 
 function buildChanges(): ChangeEvent[] {
@@ -410,6 +522,43 @@ function buildChanges(): ChangeEvent[] {
       summary_en: `Employment insurance rates (employee/employer per mille): ${fmt(prev.categories)} -> ${fmt(period.categories)}`,
       new_value: period.categories,
       previous_value: prev.categories,
+      source_id: period.source_id,
+    });
+  });
+
+  for (const [k, label] of [["health", "Health insurance"], ["pension", "Employees' pension"]] as const) {
+    const ts = [...socialInsurance.standard_remuneration_grades[k]].sort((a, b) => a.effective_from_month.localeCompare(b.effective_from_month));
+    ts.forEach((t, i) => {
+      const prev = ts[i - 1];
+      if (!prev) return;
+      const top = t.grades.at(-1)!;
+      const prevTop = prev.grades.at(-1)!;
+      out.push({
+        category: "standard_remuneration",
+        effective_from: `${t.effective_from_month}-01`,
+        jurisdiction: "national",
+        summary_en: `${label} standard monthly remuneration: top grade JPY ${prevTop.monthly_jpy} (grade ${prevTop.grade}) -> JPY ${top.monthly_jpy} (grade ${top.grade}) from ${t.effective_from_month}`,
+        new_value: { grades: t.grades.length, max_jpy: top.monthly_jpy },
+        previous_value: { grades: prev.grades.length, max_jpy: prevTop.monthly_jpy },
+        source_id: t.source_id,
+      });
+    });
+  }
+
+  const wc = [...socialInsurance.workers_comp].sort((a, b) => a.effective_from.localeCompare(b.effective_from));
+  wc.forEach((period, i) => {
+    const prev = wc[i - 1];
+    if (!prev) return;
+    const before = new Map(prev.industries.map((x) => [x.code, x.per_mille]));
+    const changed = period.industries.filter((x) => before.get(x.code) !== x.per_mille);
+    if (!changed.length) return;
+    out.push({
+      category: "workers_comp",
+      effective_from: period.effective_from,
+      jurisdiction: "national",
+      summary_en: `Workers' compensation rates revised for ${changed.length} business types`,
+      new_value: changed.map((x) => ({ code: x.code, per_mille: x.per_mille })),
+      previous_value: changed.map((x) => ({ code: x.code, per_mille: before.get(x.code) ?? null })),
       source_id: period.source_id,
     });
   });

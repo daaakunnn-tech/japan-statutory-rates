@@ -8,12 +8,13 @@ import {
   getMinimumWage,
   getMinimumWageHistory,
   getSocialInsurance,
+  getWorkersComp,
 } from "./service";
 
 /** Minimal stateless MCP server (Streamable HTTP, JSON responses only). */
 
 export const SUPPORTED_PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
-const SERVER_VERSION = "0.1.0";
+const SERVER_VERSION = "0.2.0";
 
 const prefectureProp = {
   type: "string",
@@ -69,7 +70,8 @@ export const TOOLS: Tool[] = [
     title: "Japan social insurance rates",
     description:
       "Returns Japanese employee social-insurance contribution rates for a prefecture on a given date: health insurance (Japan Health Insurance Association / 協会けんぽ, prefecture-specific), " +
-      "nursing-care insurance (ages 40-64), child and child-rearing support levy, employees' pension, and employment insurance by industry, " +
+      "nursing-care insurance (ages 40-64), child and child-rearing support levy, employees' pension, the employer-only child-rearing contribution, employment insurance by industry, " +
+      "and the standard monthly remuneration limits, " +
       "each with employee/employer split, effective period and official source. Rates for society-managed health insurance (健康保険組合) are not covered.",
     inputSchema: {
       type: "object",
@@ -84,8 +86,9 @@ export const TOOLS: Tool[] = [
     title: "Japan payroll social-insurance cost estimate",
     description:
       "Estimates monthly employee and employer social-insurance contributions in Japan for a given monthly salary, prefecture, age and date. " +
-      "Approximate: uses the salary clamped to the standard-remuneration limits instead of the official grade table, no yen rounding, and excludes workers' accident insurance, " +
-      "the employer-only child-rearing contribution, bonuses and taxes. For reference only; not payroll advice.",
+      "Maps the salary to the official standard monthly remuneration grade (標準報酬月額等級), applies statutory yen rounding per line, and includes health, nursing-care, " +
+      "child support levy, employees' pension, the employer-only child-rearing contribution, employment insurance and (if workers_comp_industry is given) workers' accident insurance. " +
+      "Excludes bonuses and taxes. For reference only; not payroll advice.",
     inputSchema: {
       type: "object",
       properties: {
@@ -93,6 +96,10 @@ export const TOOLS: Tool[] = [
         monthly_salary_jpy: { type: "number", description: "Monthly salary (報酬月額) in JPY, e.g. 350000." },
         age: { type: "integer", description: "Employee age. Needed to include nursing-care insurance (40-64) and age-based exclusions." },
         industry: industryProp,
+        workers_comp_industry: {
+          type: "string",
+          description: "Optional 2-digit MHLW workers' compensation business-type code (e.g. '94' other businesses incl. most office/IT, '98' retail/restaurants/hotels, '35' building construction). See japan_workers_comp_rates.",
+        },
         as_of: asOfProp,
       },
       required: ["prefecture", "monthly_salary_jpy"],
@@ -104,8 +111,25 @@ export const TOOLS: Tool[] = [
         monthly_salary_jpy: a.monthly_salary_jpy as number,
         age: a.age as number | undefined,
         industry: str(a.industry),
+        workers_comp_industry: str(a.workers_comp_industry),
         as_of: str(a.as_of),
       }),
+  },
+  {
+    name: "japan_workers_comp_rates",
+    title: "Japan workers' accident compensation insurance rates",
+    description:
+      "Returns Japan's workers' accident compensation insurance rates (労災保険率, employer-only, per mille of wages) by business type (54 MHLW codes) as in effect on a given date, " +
+      "with the official source. Omit industry to list all business types; pass a 2-digit code (e.g. '94') or the Japanese/English name to get one.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        industry: { type: "string", description: "2-digit MHLW business-type code (e.g. '94') or exact name. Omit to list all." },
+        as_of: asOfProp,
+      },
+      additionalProperties: false,
+    },
+    run: (a) => getWorkersComp(str(a.as_of), str(a.industry)),
   },
   {
     name: "japan_rate_changes",

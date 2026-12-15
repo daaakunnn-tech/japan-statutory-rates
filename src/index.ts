@@ -9,6 +9,7 @@ import {
   getMinimumWageHistory,
   getSocialInsurance,
   getSources,
+  getWorkersComp,
 } from "./service";
 
 const CORS = {
@@ -91,7 +92,8 @@ export async function route(request: Request, env?: Env): Promise<Response> {
             "GET /v1/minimum-wage?prefecture=&as_of=",
             "GET /v1/minimum-wage/history?prefecture=",
             "GET /v1/social-insurance?prefecture=&as_of=&industry=",
-            "GET /v1/employer-cost?prefecture=&monthly_salary_jpy=&age=&industry=&as_of=",
+            "GET /v1/employer-cost?prefecture=&monthly_salary_jpy=&age=&industry=&workers_comp_industry=&as_of=",
+            "GET /v1/workers-comp?industry=&as_of=",
             "GET /v1/changes?since=&category=",
             "GET /v1/sources",
             "POST /mcp (Model Context Protocol, Streamable HTTP, stateless)",
@@ -114,9 +116,12 @@ export async function route(request: Request, env?: Env): Promise<Response> {
             monthly_salary_jpy: requireParam(q, "monthly_salary_jpy"),
             age: opt("age"),
             industry: opt("industry"),
+            workers_comp_industry: opt("workers_comp_industry"),
             as_of: opt("as_of"),
           }),
         );
+      case "/v1/workers-comp":
+        return json(getWorkersComp(opt("as_of"), opt("industry")));
       case "/v1/changes":
         return json(getChanges(opt("since"), opt("category")));
       case "/v1/sources":

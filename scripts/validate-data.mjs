@@ -88,11 +88,36 @@ function checkSources(name, ds) {
       if (!(c.employer_per_mille > 0 && c.employer_per_mille < 25)) err(`employment ${e.effective_from} ${c.id}: employer ${c.employer_per_mille}`);
     }
   }
+  for (const p of si.child_rearing_contribution) {
+    if (!isMonth(p.effective_from_month) || !(p.rate_percent > 0 && p.rate_percent < 1)) err(`child_rearing_contribution ${p.effective_from_month}: bad`);
+    if (!ids.has(p.source_id)) err(`child_rearing_contribution: unknown source`);
+  }
   for (const k of ["health", "pension"]) {
-    const l = si.standard_remuneration[k];
-    if (!(l.min_jpy > 0 && l.max_jpy > l.min_jpy)) err(`standard_remuneration.${k}: bad limits`);
-    if (!ids.has(l.source_id)) err(`standard_remuneration.${k}: unknown source`);
-    for (const v of l.verified_by ?? []) if (!ids.has(v)) err(`standard_remuneration.${k}: unknown verified_by ${v}`);
+    for (const t of si.standard_remuneration_grades[k]) {
+      const tag = `grades.${k} ${t.effective_from_month}`;
+      if (!isMonth(t.effective_from_month)) err(`${tag}: bad month`);
+      if (!ids.has(t.source_id)) err(`${tag}: unknown source`);
+      for (const v of t.verified_by ?? []) if (!ids.has(v)) err(`${tag}: unknown verified_by ${v}`);
+      t.grades.forEach((g, i) => {
+        if (g.grade !== i + 1) err(`${tag}: grade numbering at ${i}`);
+        if (i === 0 && g.from_jpy !== 0) err(`${tag}: first grade must start at 0`);
+        const next = t.grades[i + 1];
+        if (next && (g.to_jpy !== next.from_jpy || next.monthly_jpy <= g.monthly_jpy)) err(`${tag}: grade ${g.grade} not contiguous/increasing`);
+        if (!next && g.to_jpy !== null) err(`${tag}: last grade must be open-ended`);
+        if (i > 0 && !(g.monthly_jpy >= g.from_jpy && (g.to_jpy === null || g.monthly_jpy < g.to_jpy))) err(`${tag}: grade ${g.grade} midpoint outside range`);
+      });
+    }
+  }
+  for (const w of si.workers_comp) {
+    if (!isDate(w.effective_from)) err(`workers_comp ${w.effective_from}: bad date`);
+    if (!ids.has(w.source_id)) err(`workers_comp: unknown source`);
+    for (const v of w.verified_by ?? []) if (!ids.has(v)) err(`workers_comp: unknown verified_by ${v}`);
+    const codes = new Set();
+    for (const x of w.industries) {
+      if (!/^\d{2}$/.test(x.code) || codes.has(x.code)) err(`workers_comp: bad/duplicate code ${x.code}`);
+      codes.add(x.code);
+      if (!(x.per_mille >= 2.5 && x.per_mille <= 88)) err(`workers_comp ${x.code}: implausible ${x.per_mille}`);
+    }
   }
 }
 
